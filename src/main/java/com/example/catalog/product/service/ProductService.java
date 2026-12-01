@@ -22,6 +22,10 @@ public class ProductService {
             throw new IllegalArgumentException("SKU already exists");
         }
 
+        if (!productRequest.getSku().matches("[A-Z]+-[0-9]+")) {
+            throw new IllegalArgumentException("Invalid SKU format");
+        }
+
         Product product = new Product(
                 productRequest.getSku(),
                 productRequest.getName(),
@@ -29,5 +33,10 @@ public class ProductService {
                 true);
 
         return productRepository.save(product);
+    }
+
+    public Product getProduct(Long id) {
+        return productRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("404 Not Found"));
     }
 }
