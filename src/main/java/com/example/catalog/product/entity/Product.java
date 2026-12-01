@@ -33,6 +33,13 @@ public class Product {
         this.active = active;
     }
 
+    public Product(String sku, String name, BigDecimal price, Boolean active) {
+        this.sku = sku;
+        this.name = name;
+        this.price = price;
+        this.active = active;
+    }
+
     public Product() {
 
     }

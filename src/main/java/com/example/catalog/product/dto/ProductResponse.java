@@ -3,12 +3,12 @@ package com.example.catalog.product.dto;
 import java.math.BigDecimal;
 
 public class ProductResponse {
-    private String sku;
-    private String name;
-    private BigDecimal price;
-    private Boolean active;
+    private final String sku;
+    private final String name;
+    private final BigDecimal price;
+    private final boolean active;
 
-    public ProductResponse(String sku, String name, BigDecimal price, Boolean active) {
+    public ProductResponse(String sku, String name, BigDecimal price, boolean active) {
         this.sku = sku;
         this.name = name;
         this.price = price;
@@ -19,31 +19,15 @@ public class ProductResponse {
         return sku;
     }
 
-    public void setSku(String sku) {
-        this.sku = sku;
-    }
-
     public String getName() {
         return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
     }
 
     public BigDecimal getPrice() {
         return price;
     }
 
-    public void setPrice(BigDecimal price) {
-        this.price = price;
-    }
-
-    public Boolean getActive() {
+    public boolean isActive() {
         return active;
-    }
-
-    public void setActive(Boolean active) {
-        this.active = active;
     }
 }
