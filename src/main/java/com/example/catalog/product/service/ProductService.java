@@ -28,7 +28,7 @@ public class ProductService {
 
         if (!productRequest.getSku().matches("[A-Z]+-[0-9]+")) {
             throw new IllegalArgumentException("Invalid SKU format");
-        }
+        } // я так понимаю это условие уже лишнее
 
         Product product = new Product(
                 productRequest.getSku(),

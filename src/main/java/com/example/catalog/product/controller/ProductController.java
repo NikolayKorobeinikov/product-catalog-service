@@ -3,7 +3,10 @@ package com.example.catalog.product.controller;
 import com.example.catalog.product.dto.CreateProductRequest;
 import com.example.catalog.product.entity.Product;
 import com.example.catalog.product.service.ProductService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 
 @RestController
@@ -16,22 +19,23 @@ public class ProductController {
     }
 
     @PostMapping
-    public Product addProduct(CreateProductRequest createProductRequest) {
+    public Product addProduct(@Valid @RequestBody CreateProductRequest createProductRequest) {
         return productService.createProduct(createProductRequest);
     }
 
-    @GetMapping("{/id}")
-    public Product getProduct(Long id) {
+    @GetMapping("/{id}")
+    public Product getProduct(@PathVariable Long id) {
         return productService.getProduct(id);
     }
 
     @GetMapping
-    public Product getAllProducts() {
-        return (Product) productService.getAllProducts();
+    public List<Product> getAllProducts() {
+
+        return productService.getAllProducts();
     }
 
     @DeleteMapping("/{id}")
-    public Product deleteProduct(Long id) {
+    public Product deleteProduct(@PathVariable Long id) {
         return productService.deleteProduct(id);
     }
 }
