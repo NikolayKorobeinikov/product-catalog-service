@@ -1,6 +1,8 @@
 package com.example.catalog.product.controller;
 
 import com.example.catalog.product.dto.CreateProductRequest;
+import com.example.catalog.product.dto.ProductResponse;
+import com.example.catalog.product.dto.UpdateProductRequest;
 import com.example.catalog.product.entity.Product;
 import com.example.catalog.product.service.ProductService;
 import jakarta.validation.Valid;
@@ -37,5 +39,11 @@ public class ProductController {
     @DeleteMapping("/{id}")
     public Product deleteProduct(@PathVariable Long id) {
         return productService.deleteProduct(id);
+    }
+
+    @PutMapping("/{id}")
+    public ProductResponse update(@PathVariable Long id,
+                                  @Valid @RequestBody UpdateProductRequest request) {
+        return productService.update(request, id);
     }
 }

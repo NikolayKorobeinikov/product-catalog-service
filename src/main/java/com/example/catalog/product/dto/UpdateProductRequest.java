@@ -15,6 +15,7 @@ public class UpdateProductRequest {
     @Pattern(regexp = ".*\\S.*")
     private final String name;
 
+    @NotNull
     @DecimalMin(value = "0.00")
     @Digits(integer = 10, fraction = 2)
     private final BigDecimal price;
