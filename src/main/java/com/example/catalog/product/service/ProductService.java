@@ -4,6 +4,8 @@ import com.example.catalog.product.dto.CreateProductRequest;
 import com.example.catalog.product.dto.ProductResponse;
 import com.example.catalog.product.dto.UpdateProductRequest;
 import com.example.catalog.product.entity.Product;
+import com.example.catalog.product.exception.ProductNotFoundException;
+import com.example.catalog.product.exception.ProductSkuConflictException;
 import com.example.catalog.product.repository.ProductRepository;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Service;
@@ -24,14 +26,8 @@ public class ProductService {
     public Product createProduct(CreateProductRequest productRequest) {
 
         if (productRepository.existsBySku(productRequest.getSku())) {
-            throw new IllegalArgumentException("SKU already exists");
+            throw new ProductSkuConflictException(productRequest.getSku());
         }
-
-//          я так понимаю это условие уже лишнее
-
-//        if (!productRequest.getSku().matches("[A-Z]+-[0-9]+")) {
-//            throw new IllegalArgumentException("Invalid SKU format");
-//        }
 
         Product product = new Product(
                 productRequest.getSku(),
@@ -44,7 +40,7 @@ public class ProductService {
 
     public Product getProduct(Long id) {
         return productRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("404 Not Found"));
+                .orElseThrow(() -> new ProductNotFoundException(id));
     }
 
     public List<Product> getAllProducts() {
@@ -53,9 +49,9 @@ public class ProductService {
 
     public Product deleteProduct(Long id) {
         Product product = productRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Product not found"));
+                .orElseThrow(() -> new ProductNotFoundException(id));
         if (!productRepository.existsById(id)) {
-            throw new RuntimeException("Product not found");
+            throw new ProductNotFoundException(id);
         }
         return productRepository.deleteProductById(id);
     }
@@ -65,10 +61,10 @@ public class ProductService {
     public ProductResponse update(@Valid UpdateProductRequest request, Long id) {
 
         Product product = productRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("404 Not Found"));
+                .orElseThrow(() -> new ProductNotFoundException(id));
 
         if (productRepository.existsBySkuAndIdNot(request.getSku(), id)) {
-            throw new RuntimeException("Product with this SKU already exists");
+            throw new ProductSkuConflictException(request.getSku());
         }
 
         product.setSku(request.getSku());
