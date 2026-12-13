@@ -3,11 +3,12 @@ package com.example.catalog.product.controller;
 import com.example.catalog.product.dto.CreateProductRequest;
 import com.example.catalog.product.dto.ProductResponse;
 import com.example.catalog.product.dto.UpdateProductRequest;
-import com.example.catalog.product.entity.Product;
 import com.example.catalog.product.service.ProductService;
 import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.net.URI;
 import java.util.List;
 
 
@@ -21,24 +22,31 @@ public class ProductController {
     }
 
     @PostMapping
-    public Product addProduct(@Valid @RequestBody CreateProductRequest createProductRequest) {
-        return productService.createProduct(createProductRequest);
+    public ResponseEntity<ProductResponse> addProduct(
+            @Valid @RequestBody CreateProductRequest request) {
+
+        ProductResponse response = productService.createProduct(request);
+
+        URI location = URI.create("/api/v1/products/" + response.id());
+
+        return ResponseEntity.created(location).body(response);
     }
 
     @GetMapping("/{id}")
-    public Product getProduct(@PathVariable Long id) {
+    public ProductResponse getProduct(@PathVariable Long id) {
         return productService.getProduct(id);
     }
 
     @GetMapping
-    public List<Product> getAllProducts() {
-
+    public List<ProductResponse> getAllProducts() {
         return productService.getAllProducts();
     }
 
     @DeleteMapping("/{id}")
-    public Product deleteProduct(@PathVariable Long id) {
-        return productService.deleteProduct(id);
+    public ResponseEntity<Void> deleteProduct(@PathVariable Long id) {
+        productService.deleteProduct(id);
+
+        return ResponseEntity.noContent().build();
     }
 
     @PutMapping("/{id}")

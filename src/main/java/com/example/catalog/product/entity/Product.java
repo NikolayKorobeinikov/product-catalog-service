@@ -18,11 +18,11 @@ public class Product {
     private Long id;
     @Column(name = "sku", nullable = false, unique = true, length = 32)
     private String sku;
-    @Column(name = "name")
+    @Column(name = "name", nullable = false)
     private String name;
-    @Column(name = "price")
+    @Column(name = "price", nullable = false)
     private BigDecimal price;
-    @Column(name = "active")
+    @Column(name = "active", nullable = false)
     private Boolean active;
 
     public Product(Long id, String sku, String name, BigDecimal price, Boolean active) {
@@ -93,5 +93,9 @@ public class Product {
                 ", price=" + price +
                 ", active=" + active +
                 '}';
+    }
+
+    public boolean isActive() {
+        return true;
     }
 }

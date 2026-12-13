@@ -1,9 +1,10 @@
 package com.example.catalog.product.controller;
 
-import com.example.catalog.product.entity.Product;
+import com.example.catalog.product.dto.ProductResponse;
 import com.example.catalog.product.service.ProductService;
 import org.junit.jupiter.api.Test;
-
+import  org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -14,21 +15,18 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 
+@WebMvcTest(ProductController.class)
 class ProductControllerTest {
-
+    @Autowired
     private MockMvc mockMvc;
 
     @MockitoBean
     private ProductService productService;
 
-    ProductControllerTest(MockMvc mockMvc) {
-        this.mockMvc = mockMvc;
-    }
-
     @Test
     void shouldGetProductById() throws Exception {
 
-        Product product = new Product(
+        ProductResponse product = new ProductResponse(
                 1L,
                 "MONITOR-24",
                 "Монитор 24 дюйма",

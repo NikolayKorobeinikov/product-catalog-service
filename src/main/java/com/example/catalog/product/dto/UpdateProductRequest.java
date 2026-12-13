@@ -37,4 +37,8 @@ public class UpdateProductRequest {
     public BigDecimal getPrice() {
         return price;
     }
+
+    public Boolean getActive() {
+        return null;
+    }
 }
