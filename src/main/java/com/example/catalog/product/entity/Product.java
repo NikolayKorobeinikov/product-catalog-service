@@ -94,8 +94,4 @@ public class Product {
                 ", active=" + active +
                 '}';
     }
-
-    public boolean isActive() {
-        return true;
-    }
 }

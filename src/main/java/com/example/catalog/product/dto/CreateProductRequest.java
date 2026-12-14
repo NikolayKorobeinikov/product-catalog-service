@@ -12,7 +12,6 @@ public class CreateProductRequest {
 
     @NotBlank
     @Size(min = 2, max = 200)
-    @Pattern(regexp = ".*\\S.*")
     private final String name;
 
     @NotNull

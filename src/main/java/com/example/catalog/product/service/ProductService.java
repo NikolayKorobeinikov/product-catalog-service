@@ -29,7 +29,7 @@ public class ProductService {
                 product.getSku(),
                 product.getName(),
                 product.getPrice(),
-                product.isActive()
+                product.getActive()
         );
     }
 
@@ -71,10 +71,10 @@ public class ProductService {
 
     @Transactional
     public void deleteProduct(Long id) {
-        productRepository.findById(id)
+        Product product = productRepository.findById(id)
                 .orElseThrow(() -> new ProductNotFoundException(id));
 
-        productRepository.deleteById(id);
+        productRepository.delete(product);
     }
 
     @Transactional
